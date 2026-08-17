@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+html, body {
+}
+
+@theme {
+    --breakpoint-xs: 374px;
+}
+
+@layer utilities {
+    .container {
+        margin: auto;
+        @apply px-10;
+    }
+}
+
+@layer components {
+    .header-nav {
+        background-color: rgba(37, 37, 37, 1);
+        transition: background-color 0.3s ease;
+        
+    }
+
+    .headers.scrolled .header-nav {
+        background-color: rgba(255, 255, 255, 1);
+        -webkit-box-shadow: 0px -3px 10px 2px #4D4D4D; 
+        box-shadow: 0px -3px 10px 2px rgba(37, 37, 37, 0.2);
+    }
+
+    .logo_color {
+        color: rgba(255, 255, 255, 1);
+    }
+
+    .headers.scrolled .logo_color {
+        color: rgba(0, 0, 0, 1);
+    }
+
+    .headers.scrolled .changed_color {
+        color: rgba(0, 0, 0, 1);
+    }
+
+    .burgers {
+        transition: 300ms ease;
+    }
+
+    .list_el {
+        transition: 300ms ease;
+    }
+
+    .list_el.active {
+        color: red;
+    }
+
+    .nav-menu {
+        @apply flex gap-10;
+        
+    }
+
+    .nav-menu a {
+        @apply relative inline-block py-4 text-white font-medium;
+    }
+
+    .nav-menu a.active {
+        color: white;
+    }
+
+    .headers.scrolled .nav-menu a.active {
+        color: red;
+    }
+
+    .nav-menu a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 4px;             /* Начинается прямо под текстом */
+        width: 0;
+        height: 4px;
+        background: red;
+
+        transform: translate(-50%, 0);
+        transform-origin: center;
+
+        transition:
+            transform .2s ease .2s; /* Задержка перед "падением" */
+    }
+
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+        width: 120%;
+        transform: translate(-50%, 16px); /* Опускается вниз */
+    }
+
+    .swiper-pagination-bullet {
+    width: 10px !important;
+    height: 10px !important;
+    background: white !important;
+    opacity: .5 !important;
+    transition: all .3s;
+    padding-left: 10px !important;
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1 !important;
+    }
+
+    .swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet {
+    margin: 0 10px !important;
+    }
+
+    .svg_social {
+        @apply h-12 bg-[#eeeeee] p-3 hover:bg-red-500 hover:text-white transition-colors duration-300;
+    }
+}
+
+
+
+.hero-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero_p2 {
+    @apply text-4xl text-center px-5 lg:text-6xl
+}
+
+.swiper-pagination {
+    color: red;
+}
+
+.contact_content {
+    @apply text-xl text-[#1a6692] hover:text-red-500 transition-colors duration-500 
+                border-t border-gray-200 py-4 cursor-pointer list-none;
+}
+
+.name_employee {
+    @apply text-[#1a6692] font-medium text-xl pt-5 pb-2;
+}
+
+.job_title {
+    @apply text-red-500 font-normal text-lg pb-2;
+}
+
+.card {
+    @apply flex flex-col max-w-[370px] items-center text-center mb-10 box-border;
+}
+
+.p_description {
+    @apply text-[#4a4a4a] pb-10 px-2;
+}
+
+.card_name {
+    @apply  w-full border border-gray-200;
+}
+
+.about_bottom_hero {
+    transform: translateY(-100px);
+}
+
+.btn {
+    @apply bg-red-500 w-auto max-w-[150px] cursor-pointer text-white px-5 py-2 rounded hover:bg-black 
+                    transition-colors duration-300;
+}
+
+.scroll_hero {
+    top: -10;
+    left: 0;
+    will-change: transform;
+}
+
+.hero_bottom_block {
+    @apply max-w-[350px] max-h-[440px] w-full lg:w-[30%] bg-[#f7f7f7] mb-15;
+}
+
+.hero_bottom_block_setting {
+    @apply p-10 flex justify-center;
+}
+
+.about_hero_div {
+    @apply bg-white py-10 px-5 justify-center text-center items-center;
+}
+
+.about_hero_block_title {
+    @apply pb-10 text-[#1a6692] text-xl font-semibold;
+}
+
+.paragraph_hero {
+    @apply pb-10 text-base text-[#4a4a4a];
+}
+
+.svg_social_card {
+        @apply h-12 bg-[#black] p-3 bg-white hover:text-red-500 transition-colors duration-300;
+    }
+
+.categories_btn {
+    @apply uppercase text-sm md:text-base font-bold text-black hover:text-red-500 transform transition 
+    duration-300 cursor-pointer whitespace-nowrap;
+}
+
+.paginate {
+    @apply w-[44px] h-[44px] border border-gray-200 flex justify-center items-center hover:bg-red-500 
+    hover:text-white font-semibold cursor-pointer;
+}
